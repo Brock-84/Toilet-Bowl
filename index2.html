@@ -1,0 +1,290 @@
+<title>Toilet Bowl Bracket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Stencil:wght@700;900&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#12141C;
+    --surface:#1E2330;
+    --surface-2:#272D3D;
+    --ink:#F3F4F8;
+    --ink-muted:#8991A8;
+    --accent:#53E2C4;
+    --accent-ink:#0A2420;
+    --warn:#E8A33D;
+    --warn-ink:#2C1C04;
+    --danger:#FF6B5B;
+    --danger-ink:#2B0905;
+    --line:#333A4D;
+    --line-strong:#454C66;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans',system-ui,-apple-system,sans-serif;
+    padding:32px 16px 60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .wrap{width:100%;max-width:1000px;display:flex;flex-direction:column;gap:32px;}
+
+  /* ---- header ---- */
+  header{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;}
+  .eyebrow{
+    font:700 12px/1 'Work Sans',sans-serif;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  h1{
+    font:400 clamp(44px,9vw,76px)/.92 'Anton',sans-serif;
+    letter-spacing:.01em;
+    text-transform:uppercase;
+    margin:0;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  .sub{
+    max-width:48ch;
+    font-size:15px;
+    line-height:1.55;
+    color:var(--ink-muted);
+    text-wrap:balance;
+  }
+  .sub b{color:var(--ink);font-weight:600;}
+
+  .rules{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+  .rule-chip{
+    display:flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:12.5px;color:var(--ink);white-space:nowrap;
+  }
+  .rule-chip .dot{width:7px;height:7px;border-radius:50%;flex:none;}
+
+  /* ---- bracket ---- */
+  .bracket-wrap{position:relative;}
+  .bracket-wrap::before,.bracket-wrap::after{
+    content:"";position:absolute;top:0;bottom:16px;width:28px;pointer-events:none;z-index:2;
+  }
+  .bracket-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent);}
+  .bracket-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent);}
+  .bracket-scroll{width:100%;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+  .bracket{display:flex;gap:44px;width:max-content;}
+  .round{scroll-snap-align:start;}
+  .scroll-hint{
+    display:none;font:600 10px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-muted);text-align:center;margin-top:-8px;
+  }
+  @media (max-width:700px){.scroll-hint{display:block;}}
+  .round{display:flex;flex-direction:column;align-items:stretch;width:228px;flex:none;}
+  .round-title{
+    font:700 12px/1 'IBM Plex Mono',monospace;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    text-align:center;
+    padding-bottom:10px;
+    margin-bottom:18px;
+    border-bottom:2px solid var(--accent);
+  }
+
+  .pair{position:relative;height:276px;display:flex;flex-direction:column;justify-content:space-between;}
+  .pair::after{
+    content:"";position:absolute;right:-22px;top:58px;bottom:58px;width:22px;
+    border-right:2px solid var(--line-strong);
+    border-top:2px solid var(--line-strong);
+    border-bottom:2px solid var(--line-strong);
+  }
+  .joint{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--line-strong);right:-25.5px;}
+  .joint-top{top:55px;}
+  .joint-bot{bottom:55px;}
+
+  .round-2{height:276px;justify-content:space-between;}
+  .round-2 .match{position:relative;}
+  .round-2 .match::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:2px solid var(--line-strong);}
+  .round-2 .match .mid-joint{position:absolute;left:-25.5px;top:calc(50% - 3.5px);width:7px;height:7px;border-radius:50%;background:var(--line-strong);}
+
+  .round-3{height:276px;}
+  .round-3 .pair{height:auto;flex:1;justify-content:center;}
+  .round-3 .pair::after{top:0;bottom:0;}
+
+  .round-4{height:276px;}
+  .round-4 .match{position:relative;}
+  .round-4 .match::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:2px solid var(--line-strong);}
+
+  .match{background:var(--surface);border:1px solid var(--line);}
+  .team{display:flex;align-items:center;gap:10px;padding:10px 12px;}
+  .team + .team{border-top:1px solid var(--line);}
+  .seed{
+    flex:none;width:26px;height:26px;background:var(--surface-2);border:1px solid var(--line-strong);
+    color:var(--ink-muted);font:700 12px/1 'IBM Plex Mono',monospace;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .team-name{display:flex;flex-direction:column;gap:1px;min-width:0;}
+  .team-name .n{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .team-name .m{font-size:10.5px;font-family:'IBM Plex Mono',monospace;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.04em;}
+  .tbd .team-name .n{color:var(--ink-muted);font-weight:500;font-style:italic;}
+  .tbd .seed{background:transparent;border-color:var(--line);color:var(--line-strong);}
+
+  /* ---- condemned stamp ---- */
+  .champion-slot{display:flex;align-items:center;justify-content:center;flex:1;}
+  .stamp{
+    border:3px solid var(--danger);
+    padding:14px 10px;
+    text-align:center;
+    transform:rotate(-5deg);
+    width:88%;
+  }
+  .stamp .ctitle{
+    font:900 25px/1 'Big Shoulders Stencil',sans-serif;
+    letter-spacing:.03em;
+    color:var(--danger);
+    text-transform:uppercase;
+  }
+  .stamp .csub{
+    margin-top:4px;
+    font:600 10.5px/1.3 'IBM Plex Mono',monospace;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+  }
+
+  /* ---- manifest ---- */
+  .manifest{background:var(--surface);border:1px solid var(--line-strong);padding:18px 20px;}
+  .manifest-title{
+    font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:12px;
+  }
+  .manifest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .mrow{display:flex;gap:10px;align-items:baseline;padding:7px 14px 7px 0;border-top:1px solid var(--line);font-size:13px;}
+  .manifest-grid .mrow:nth-child(-n+2){border-top:none;}
+  .mrow .num{font:700 12px/1 'IBM Plex Mono',monospace;color:var(--ink-muted);width:18px;flex:none;}
+  .mrow .m{color:var(--ink-muted);font-size:12px;}
+
+  @media (max-width:560px){
+    .bracket{gap:22px;}
+    .round{width:178px;}
+    .round-title{font-size:11px;}
+    .team-name .n{font-size:13px;}
+    .pair::after{right:-11px;width:11px;}
+    .joint{right:-14.5px;}
+    .round-2 .match::before{left:-11px;width:11px;}
+    .round-2 .match .mid-joint{left:-14.5px;}
+    .round-4 .match::before{left:-11px;width:11px;}
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Unqualified Sports Analysts</div>
+    <h1>Toilet Bowl</h1>
+    <p class="sub">Reverse playoff bracket for seeds <b>#7&ndash;#12</b>, those that are poor fantasy football managers. Win and your out... last team standing spins the wheel.</p>
+    <div class="rules">
+      <div class="rule-chip"><span class="dot" style="background:var(--accent)"></span>Win a game → eliminated (safe)</div>
+      <div class="rule-chip"><span class="dot" style="background:var(--warn)"></span>#11 &amp; #12 bye into the semis</div>
+      <div class="rule-chip"><span class="dot" style="background:var(--danger)"></span>Last team standing spins the wheel</div>
+    </div>
+  </header>
+
+  <div class="bracket-wrap">
+  <div class="bracket-scroll">
+    <div class="bracket">
+      <div class="round">
+        <div class="round-title">Round 1</div>
+        <div class="pair">
+          <span class="joint joint-top"></span>
+          <span class="joint joint-bot"></span>
+          <div class="match">
+            <div class="team">
+              <span class="seed">7</span>
+              <div class="team-name"><span class="n">Purr</span><span class="m">KP</span></div>
+            </div>
+            <div class="team">
+              <span class="seed">10</span>
+              <div class="team-name"><span class="n">Adapt or Die</span><span class="m">Ray</span></div>
+            </div>
+          </div>
+          <div class="match">
+            <div class="team">
+              <span class="seed">8</span>
+              <div class="team-name"><span class="n">Connor's Trash Talk</span><span class="m">Tyler</span></div>
+            </div>
+            <div class="team">
+              <span class="seed">9</span>
+              <div class="team-name"><span class="n">Love Wins</span><span class="m">Isaiah</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="round round-2">
+        <div class="round-title">Semifinals</div>
+        <div class="match tbd">
+          <span class="mid-joint"></span>
+          <div class="team">
+            <span class="seed">&middot;</span>
+            <div class="team-name"><span class="n">Loser of Game 1</span></div>
+          </div>
+          <div class="team bye-slot">
+            <span class="seed">11</span>
+            <div class="team-name"><span class="n">Nico's Fried Rice</span><span class="m">Brandon</span></div>
+          </div>
+        </div>
+        <div class="match tbd">
+          <span class="mid-joint"></span>
+          <div class="team">
+            <span class="seed">&middot;</span>
+            <div class="team-name"><span class="n">Loser of Game 2</span></div>
+          </div>
+          <div class="team bye-slot">
+            <span class="seed">12</span>
+            <div class="team-name"><span class="n">4-Verts</span><span class="m">Corey</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="round round-3">
+        <div class="round-title">The Final Flush</div>
+        <div class="pair">
+          <div class="match tbd">
+            <div class="team">
+              <span class="seed">&middot;</span>
+              <div class="team-name"><span class="n">Loser of Semi 1</span></div>
+            </div>
+            <div class="team">
+              <span class="seed">&middot;</span>
+              <div class="team-name"><span class="n">Loser of Semi 2</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="round round-4">
+        <div class="round-title">Verdict</div>
+        <div class="champion-slot">
+          <div class="stamp">
+            <div class="ctitle">Condemned</div>
+            <div class="csub">Spins the Wheel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <p class="scroll-hint">&larr; swipe to see every round &rarr;</p>
+
+  <div class="manifest">
+    <div class="manifest-title">Seed manifest</div>
+    <div class="manifest-grid">
+      <div class="mrow"><span class="num">7</span>Purr <span class="m">— KP</span></div>
+      <div class="mrow"><span class="num">8</span>Connor's Trash Talk <span class="m">— Tyler</span></div>
+      <div class="mrow"><span class="num">9</span>Love Wins <span class="m">— Isaiah</span></div>
+      <div class="mrow"><span class="num">10</span>Adapt or Die <span class="m">— Ray</span></div>
+      <div class="mrow"><span class="num">11</span>Nico's Fried Rice <span class="m">— Brandon</span></div>
+      <div class="mrow"><span class="num">12</span>4-Verts <span class="m">— Corey</span></div>
+    </div>
+  </div>
+</div>
