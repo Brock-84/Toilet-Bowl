@@ -4,7 +4,7 @@
 <meta property="og:title" content="Toilet Bowl Bracket">
 <meta property="og:description" content="Reverse playoff bracket for seeds #7–#12. Win and you're out — last team standing spins the wheel.">
 <meta property="og:image" content="https://brock-84.github.io/Toilet-Bowl/og-image.png">
-<meta property="og:url" content="https://brock-84.github.io/Toilet-Bowl/toiletbowl-v2.html">
+<meta property="og:url" content="https://brock-84.github.io/Toilet-Bowl/toiletbowl-v3.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Toilet Bowl Bracket">
@@ -137,6 +137,23 @@
   .tbd .bye-slot .team-name .n{color:var(--ink);font-weight:600;font-style:normal;}
   .tbd .bye-slot .seed{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink-muted);}
 
+  .score{
+    margin-left:auto;flex:none;padding-left:8px;
+    font:700 12px/1 'IBM Plex Mono',monospace;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .match{position:relative;}
+  .live-tag{
+    position:absolute;top:-9px;right:10px;z-index:1;
+    display:flex;align-items:center;gap:5px;
+    background:var(--danger);color:var(--danger-ink);
+    font:700 9px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 7px;border-radius:999px;
+  }
+  .live-dot{width:5px;height:5px;border-radius:50%;background:var(--danger-ink);animation:live-pulse 1.4s ease-in-out infinite;}
+  @media (prefers-reduced-motion:reduce){.live-dot{animation:none;}}
+  @keyframes live-pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
   /* ---- condemned stamp ---- */
   .champion-slot{display:flex;align-items:center;justify-content:center;flex:1;}
   .stamp{
@@ -228,23 +245,29 @@
           <span class="joint joint-top"></span>
           <span class="joint joint-bot"></span>
           <div class="match">
+            <span class="live-tag"><span class="live-dot"></span>Live</span>
             <div class="team">
               <span class="seed">7</span>
               <div class="team-name"><span class="n">Purr</span><span class="m">KP</span></div>
+              <span class="score">38.18</span>
             </div>
             <div class="team">
               <span class="seed">10</span>
               <div class="team-name"><span class="n">Adapt or Die</span><span class="m">Ray</span></div>
+              <span class="score">0.00</span>
             </div>
           </div>
           <div class="match">
+            <span class="live-tag"><span class="live-dot"></span>Live</span>
             <div class="team">
               <span class="seed">8</span>
               <div class="team-name"><span class="n">Connor's Trash Talk</span><span class="m">Tyler</span></div>
+              <span class="score">36.80</span>
             </div>
             <div class="team">
               <span class="seed">9</span>
               <div class="team-name"><span class="n">Love Wins</span><span class="m">Isaiah</span></div>
+              <span class="score">10.00</span>
             </div>
           </div>
         </div>
