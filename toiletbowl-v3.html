@@ -40,7 +40,7 @@
     align-items:center;
   }
 
-  .wrap{width:100%;max-width:1000px;display:flex;flex-direction:column;gap:32px;}
+  .wrap{width:100%;max-width:1180px;display:flex;flex-direction:column;gap:32px;}
 
   /* ---- header ---- */
   header{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;}
@@ -149,6 +149,10 @@
     font:500 9px/1 'IBM Plex Mono',monospace;color:var(--ink-muted);
     letter-spacing:.03em;font-variant-numeric:tabular-nums;
   }
+  .team.safe .team-name .n{color:var(--ink-muted);text-decoration:line-through;}
+  .team.safe .team-name .m{color:var(--ink-muted);opacity:.7;}
+  .team.safe .seed{opacity:.5;}
+  .team.safe .score{color:var(--ink-muted);}
   .match{position:relative;}
   .live-tag{
     position:absolute;top:-9px;right:10px;z-index:1;
@@ -252,29 +256,27 @@
           <span class="joint joint-top"></span>
           <span class="joint joint-bot"></span>
           <div class="match">
-            <span class="live-tag"><span class="live-dot"></span>Live</span>
-            <div class="team">
+            <div class="team safe">
               <span class="seed">7</span>
               <div class="team-name"><span class="n">Purr</span><span class="m">KP</span></div>
-              <div class="score-wrap"><span class="score">38.18</span><span class="proj">137.26</span></div>
+              <div class="score-wrap"><span class="score">143.88</span></div>
             </div>
             <div class="team">
               <span class="seed">10</span>
               <div class="team-name"><span class="n">Adapt or Die</span><span class="m">Ray</span></div>
-              <div class="score-wrap"><span class="score">0.00</span><span class="proj">119.42</span></div>
+              <div class="score-wrap"><span class="score">115.76</span></div>
             </div>
           </div>
           <div class="match">
-            <span class="live-tag"><span class="live-dot"></span>Live</span>
             <div class="team">
               <span class="seed">8</span>
               <div class="team-name"><span class="n">Connor's Trash Talk</span><span class="m">Tyler</span></div>
-              <div class="score-wrap"><span class="score">36.80</span><span class="proj">120.48</span></div>
+              <div class="score-wrap"><span class="score">116.16</span></div>
             </div>
-            <div class="team">
+            <div class="team safe">
               <span class="seed">9</span>
               <div class="team-name"><span class="n">Love Wins</span><span class="m">Isaiah</span></div>
-              <div class="score-wrap"><span class="score">10.00</span><span class="proj">127.83</span></div>
+              <div class="score-wrap"><span class="score">133.90</span></div>
             </div>
           </div>
         </div>
@@ -282,24 +284,24 @@
 
       <div class="round round-2">
         <div class="round-title">Semifinals</div>
-        <div class="match tbd">
+        <div class="match">
           <span class="mid-joint"></span>
           <div class="team">
-            <span class="seed">&middot;</span>
-            <div class="team-name"><span class="n">Loser of Game 1</span></div>
+            <span class="seed">10</span>
+            <div class="team-name"><span class="n">Adapt or Die</span><span class="m">Ray</span></div>
           </div>
-          <div class="team bye-slot">
+          <div class="team">
             <span class="seed">11</span>
             <div class="team-name"><span class="n">Nico's Fried Rice</span><span class="m">Brandon</span></div>
           </div>
         </div>
-        <div class="match tbd">
+        <div class="match">
           <span class="mid-joint"></span>
           <div class="team">
-            <span class="seed">&middot;</span>
-            <div class="team-name"><span class="n">Loser of Game 2</span></div>
+            <span class="seed">8</span>
+            <div class="team-name"><span class="n">Connor's Trash Talk</span><span class="m">Tyler</span></div>
           </div>
-          <div class="team bye-slot">
+          <div class="team">
             <span class="seed">12</span>
             <div class="team-name"><span class="n">4-Verts</span><span class="m">Corey</span></div>
           </div>
